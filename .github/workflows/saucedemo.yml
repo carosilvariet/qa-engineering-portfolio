@@ -1,0 +1,38 @@
+name: SauceDemo Checkout QA
+on:
+  push:
+    paths:
+      - 'projects/saucedemo-checkout/**'
+      - '.github/workflows/saucedemo.yml'
+  pull_request:
+    paths:
+      - 'projects/saucedemo-checkout/**'
+      - '.github/workflows/saucedemo.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checkout-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: projects/saucedemo-checkout
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: projects/saucedemo-checkout/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: saucedemo-playwright-report
+          path: projects/saucedemo-checkout/playwright-report/
+          retention-days: 7
