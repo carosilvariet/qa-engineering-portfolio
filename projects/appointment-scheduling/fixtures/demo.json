@@ -1,0 +1,6 @@
+{
+  "patient": { "id": "demo-patient", "email": "patient@example.test" },
+  "finishedAppointment": { "id": "demo-completed", "status": "completed" },
+  "provider": "Demo Provider",
+  "slot": "10:00"
+}
