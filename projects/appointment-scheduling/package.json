@@ -1,0 +1,12 @@
+{
+  "name": "appointment-qa-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report",
+    "demo": "node demo/server.cjs"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": { "@playwright/test": "1.61.1" }
+}
