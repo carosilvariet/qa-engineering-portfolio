@@ -1,0 +1,8 @@
+{
+  "name": "saucedemo-checkout-qa",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "playwright test", "report": "playwright show-report" },
+  "devDependencies": { "@playwright/test": "1.61.1" }
+}
