@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Appointment booking demo</title>
+<main>
+  <h1>Book an appointment</h1>
+  <form>
+    <label>Provider
+      <select name="provider" required>
+        <option value="">Choose a provider</option>
+        <option>Demo Provider</option>
+      </select>
+    </label>
+    <label>Time
+      <select name="slot" required>
+        <option value="">Choose a time</option>
+        <option>10:00</option>
+      </select>
+    </label>
+    <button>Book appointment</button>
+  </form>
+  <p role="status"></p>
+</main>
+<script>
+  const form = document.querySelector('form');
+  const status = document.querySelector('[role="status"]');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = form.querySelector('button');
+    button.disabled = true;
+    status.textContent = 'Booking…';
+    try {
+      const sessionResponse = await fetch('/demo/session', { method: 'POST' });
+      if (!sessionResponse.ok) throw new Error('Session unavailable');
+      const { session } = await sessionResponse.json();
+      const response = await fetch('/demo/appointments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + session },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      if (!response.ok) throw new Error('Booking failed');
+      const { provider, slot } = await response.json();
+      status.textContent = 'Appointment booked with ' + provider + ' at ' + slot + '.';
+    } catch {
+      status.textContent = 'Booking could not be completed.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
